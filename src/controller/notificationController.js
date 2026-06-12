@@ -11,17 +11,17 @@ import {
 } from "../services/notificationServices.js";
 
 
-export const publishing = async (req, res) => {
-    const message = req.body;
+// export const publishing = async (req, res) => {
+//     const message = req.body;
 
-    try {
-        const published = await publisher(JSON.stringify(message));
-        res.status(200).json({ message: "published the notification" });
-    } catch (error) {
-        console.log("error in controller : ", error.message);
-        res.status(500).json({ message: "internal server error" });
-    }
-}
+//     try {
+//         const published = await publisher(JSON.stringify(message));
+//         res.status(200).json({ message: "published the notification" });
+//     } catch (error) {
+//         console.log("error in controller : ", error.message);
+//         res.status(500).json({ message: "internal server error" });
+//     }
+// }
 
 export const createNotificationController = async (req, res) => {
 

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
     createNotificationController,
-    publishing,
+    // publishing,
     userNotifications,
     markAsReadController,
     deleteNotification,
@@ -15,7 +15,7 @@ import {
 const router = Router();
 
 // publish the notification
-router.post('/notify', publishing);
+// router.post('/notify', publishing);
 
 // creating a notification
 router.post('/notification', createNotificationController);

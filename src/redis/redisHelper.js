@@ -1,9 +1,9 @@
 import { redisClient } from "./redisClient.js";
 
-export const publisher = async (message) => {
-    console.log(message)
+export const publisher = async (notificationData) => {
+    console.log(notificationData);
     try {
-        const published = await redisClient.publish("notification", message);
+        const published = await redisClient.publish("notification", notificationData);
         console.log(published);
         return published;
     } catch (error) {

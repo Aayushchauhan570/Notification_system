@@ -9,7 +9,8 @@ import {
     unReadNotificationCounter,
     decrNotificationUnReadCount,
     getUnReadNotificationCount,
-    readStatus
+    readStatus,
+    publisher
 } from "../redis/redisHelper.js";
 import { createUserPreferences, getUserPreferences, updateUserPreference } from "../redis/redisUser.js";
 import { generate_notification_id, generate_user_id } from "../utils/idGenerator.js";
@@ -24,6 +25,14 @@ export const createNotificationService = async (notificationData) => {
         await userNotificationList(notificationData.userId, Notification_id);
 
         await unReadNotificationCounter(notificationData.userId);
+
+        await publisher(JSON.stringify({
+            userId: notificationData.userId,
+            title: notificationData.title,
+            type: notificationData.type,
+            message: notificationData.message,
+            notificationId: Notification_id
+        }));
 
         return { Notification_id, ...notificationData };
     } catch (error) {
@@ -128,3 +137,5 @@ export const updatePreferenceService = async (userId, field, value) => {
         throw new Error("error occured in update preference service");
     }
 }
+
+// export const emitNotificationService = async (userId, notificationData) => 

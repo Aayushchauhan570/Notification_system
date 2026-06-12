@@ -1,11 +1,17 @@
 import express from "express";
-import router from "./routes/notificationRoute.js"
+import { initializeSocket } from "./socket/socket.js";
+import {createServer} from 'http';
+import router from "./routes/notificationRoute.js";
+import "./subscriber/notificationSubscriber.js";
 
 const app = express();
 app.use(express.json());
 
+const server = createServer(app);
+const io = initializeSocket(server);
+
 app.use('/', router);
 
-app.listen(8080, () =>{
-    console.log("server is running pn port http://localhost:8080");
+server.listen(8080, () =>{
+    console.log("server is running on port http://localhost:8080");
 })
